@@ -38,7 +38,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 24px;
-    counter-reset: itemNumber;
+    /* counter-reset: itemNumber; */
     list-style-type: none;
   }
 
@@ -48,13 +48,14 @@ body {
 
 
   .comment-header {
-    font-size: 16px;
+    font-size: 20px;
     display: flex;
-    /* justify-content: space-between; */
+    justify-content: space-between; 
     align-items: center;
     width: 100%;
   }
-
+  
+/*
   .comment-header::before{
     counter-increment: itemNumber;
     content: counter(itemNumber) ". "; 
@@ -64,7 +65,7 @@ body {
   .comment-header div:last-of-type{
     margin-left: auto;
   }
-
+*/
   .comment-footer {
     display: flex;
     justify-content: flex-end;
