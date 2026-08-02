@@ -46,7 +46,6 @@ body {
     padding: 48px;
   }
 
-
   .comment-header {
     font-size: 20px;
     display: flex;
@@ -54,7 +53,7 @@ body {
     align-items: center;
     width: 100%;
   }
-  
+
 /*
   .comment-header::before{
     counter-increment: itemNumber;
@@ -72,8 +71,9 @@ body {
   }
 
   .comment-body {
-    margin-top: 32px;
-    margin-bottom: 32px;
+    /* margin-top: 32px;
+    margin-bottom: 32px; */
+    padding-block: 32px;
   }
 
   .comment-text {

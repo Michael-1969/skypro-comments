@@ -36,4 +36,9 @@ const insertLike = (comment) =>{
             }`
 }
 
-export {todayDate,initialStateForm,insertLike};
+const correctSymbols = (inputValue) => {
+          return inputValue.trim().replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+        // return inputValue;
+    }
+
+export {todayDate,initialStateForm,insertLike,correctSymbols};

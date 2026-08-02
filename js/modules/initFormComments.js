@@ -13,7 +13,7 @@ const initFormComments = () =>{
 
      data.input.addEventListener('input', function() {
             const str = this.value;
-            if (/^[а-яА-ЯЁё\.\s]+$/.test(str)) {
+            if (/^[A-Za-zА-Яа-яЁё.\s<>\[\]\(\)/'\"\=]+$/.test(str)) {
                this.value = str.charAt(0).toUpperCase() + str.slice(1);
                data.btn.removeAttribute('disabled');
                data.textarea.readOnly = false;
@@ -43,7 +43,7 @@ const initFormComments = () =>{
 
       data.textarea.addEventListener('input', function() {
             const str = this.value;
-            if (/^[а-яА-ЯЁё\s.,:;?!-]+$/.test(str)  || str === "") {
+            if (/^[A-Za-zА-Яа-яЁё.\s<>\[\] \( \)/'\" \=\! \<\>]+$/.test(str) || str === "") {
                this.value = str.charAt(0).toUpperCase() + str.slice(1);
                data.btn.removeAttribute('disabled');
                
@@ -65,11 +65,13 @@ const initFormComments = () =>{
         
         comments.push({
                 header:{
-                    name: data.input.value,
+                      name: func.correctSymbols(data.input.value),
+                   // name: data.input.value,
                     date_time: func.todayDate(),
                 },
                 body:{
-                    commnet_text: data.textarea.value === "" ? String("Комментарии отсутствуют") : data.textarea.value,
+                   // commnet_text: data.textarea.value === "" ? String("Комментарии отсутствуют") : data.textarea.value,
+                    commnet_text: func.correctSymbols(data.textarea.value) === "" ? String("Комментарии отсутствуют") : func.correctSymbols(data.textarea.value),
                 },
                 footer:{
                     like: 0,

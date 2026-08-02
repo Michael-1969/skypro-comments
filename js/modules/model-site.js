@@ -24,7 +24,7 @@ const comments = [
             date_time: func.todayDate(),
         },
         body:{
-            commnet_text: "Мне нравится как оформлена эта страница! ❤",
+            commnet_text: "Мне нравится как оформлена эта страница!",
         },
         footer:{
             like: 0,
