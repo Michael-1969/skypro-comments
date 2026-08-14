@@ -1,18 +1,19 @@
 'use strict';
 
-import {comments} from './model-site.js';
-import {list_comments} from './baseData.js';
+import { comments } from './model-site.js';
+import { list_comments } from './baseData.js';
 //import {likeButton} from './baseData.js';
-import {clickLike} from './clickLike.js';
+import { clickLike } from './clickLike.js';
 import * as func from './baseFunctions.js';
 
-const renderAllCommnets = () =>{
-    list_comments.innerHTML = "";
+const renderAllCommnets = () => {
+    list_comments.innerHTML = '';
 
-    const commentsHTML = comments.map((comment,index) =>{
-         const classString = func.insertLike(comment);
+    const commentsHTML = comments
+        .map((comment, index) => {
+            const classString = func.insertLike(comment);
 
-         return `<li class="comment"data-index="${index}">
+            return `<li class="comment"data-index="${index}">
                     <div class="comment-header">
                         <div>${comment.header.name}</div>
                         <div>${comment.header.date_time}</div>
@@ -28,10 +29,11 @@ const renderAllCommnets = () =>{
                             <button type="button" class="${classString}" data-index="${index}"></button>
                         </div>
                     </div>
-                </li>`
-    }).join('');
+                </li>`;
+        })
+        .join('');
     list_comments.innerHTML = commentsHTML;
     clickLike();
-}
+};
 
-export{renderAllCommnets};
+export { renderAllCommnets };
