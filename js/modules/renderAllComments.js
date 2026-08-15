@@ -2,7 +2,6 @@
 
 import { comments } from './model-site.js';
 import { list_comments } from './baseData.js';
-//import {likeButton} from './baseData.js';
 import { clickLike } from './clickLike.js';
 import * as func from './baseFunctions.js';
 

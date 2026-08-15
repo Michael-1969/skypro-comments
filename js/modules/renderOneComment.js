@@ -5,7 +5,6 @@ import { list_comments } from './baseData.js';
 import * as func from './baseFunctions.js';
 
 const renderOneCommnet = () => {
-    // const list_comments = document.getElementById('list-comments');
     const comment = comments[comments.length - 1];
     const classString = func.insertLike(comment);
     const commentHTML = `<li class="comment"data-index="${comments.length - 1}">

@@ -3,9 +3,8 @@
 import * as func from './baseFunctions.js';
 import * as data from './baseData.js';
 import { comments } from './model-site.js';
-import { renderOneCommnet } from './renderOneComment.js';
 
-const initFormComments = () => {
+const initFormComments = (renderOneCommnet) => {
     func.initialStateForm();
 
     data.input.addEventListener('input', function () {
@@ -13,7 +12,7 @@ const initFormComments = () => {
         if (/^[A-Za-zА-Яа-яЁё.\s<>/[[\]=()!]+$/.test(str)) {
             this.value = str.charAt(0).toUpperCase() + str.slice(1);
             data.btn.removeAttribute('disabled');
-            data.textarea.readOnly = false;
+           // data.textarea.readOnly = false;
             if (this.classList.contains('error-input')) this.classList.remove('error-input');
         } else {
             data.btn.setAttribute('disabled', 'disabled');

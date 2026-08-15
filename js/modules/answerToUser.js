@@ -1,9 +1,8 @@
 'use strict';
-// import { comments } from './model-site.js';
+
 import { list_comments } from './baseData.js';
 import { getAuthors } from './baseData.js';
 import { getMessages } from './baseData.js';
-// import * as func from './baseFunctions.js';
 import * as data from './baseData.js';
 
 export const answerToUser = () => {

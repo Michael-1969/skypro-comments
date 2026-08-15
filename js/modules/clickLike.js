@@ -2,7 +2,6 @@
 
 import { comments } from './model-site.js';
 import { list_comments } from './baseData.js';
-// import * as func from './baseFunctions.js';
 import { renderUpdateLike } from './renderUpdateLike.js';
 
 export const clickLike = () => {

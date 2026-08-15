@@ -24,8 +24,6 @@ const initialStateForm = () => {
 
     if (data.input.value === '') {
         data.btn.setAttribute('disabled', 'disabled');
-        data.input.classList.add('error-input');
-        data.textarea.classList.add('error-textarea');
     }
 };
 
