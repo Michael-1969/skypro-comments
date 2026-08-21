@@ -1,56 +1,42 @@
 import js from '@eslint/js';
-import globals from 'globals';
-// import { defineConfig } from "eslint/config";
-import config from 'eslint-config-prettier';
-//import plugin from 'eslint-plugin-prettier/recommended';
+// import config from 'eslint-config-prettier';
+
 import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
 
-// export default defineConfig([
-//   {
-//     files: ["**/*.{js,mjs,cjs}"],
-//     plugins: { js },
-//     extends: ["js/recommended"],
-//     languageOptions: { globals: globals.browser },
-//     config,
-//     plugin,
-//   },
-// ]);
+import globals from 'globals';
+import { defineConfig } from 'eslint/config';
 
-export default [
+export default defineConfig([
     js.configs.recommended,
     {
         files: ['**/*.{js,mjs,cjs}'],
+        plugins: { js },
+        extends: ['js/recommended'],
         languageOptions: {
             globals: globals.browser,
             ecmaVersion: 'latest',
             sourceType: 'module',
         },
-        rules: {
-            eqeqeq: ['error', 'always'],
-            'no-unused-vars': 'warn',
-            'no-useless-escape': [
-                'error',
-                {
-                    allowRegexCharacters: ['-'], // Массив разрешённых символов
-                },
-            ],
-        },
-    },
-    {
-        ignores: ['node_modules/', 'dist/', '*.config.js', '.vscode/', '.git/'],
+        rules: { eqeqeq: ['error', 'always'] },
     },
     eslintPluginPrettierRecommended,
-    config,
     {
         rules: {
             'prettier/prettier': [
                 'error',
                 {
-                    singleQuote: true,
                     semi: true,
+                    singleQuote: true,
+                    // длина строки до переноса
+                    printWidth: 100,
+                    // 4 пробела для отступа
                     tabWidth: 4,
+                    // запятая после последнего элемента в объектах и массивах
+                    trailingComma: 'all',
+                    // перенос стрелочных функций с одним аргументом
+                    arrowParens: 'always',
                 },
             ],
         },
     },
-];
+]);

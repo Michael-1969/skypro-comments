@@ -13,7 +13,7 @@ export const answerToUser = () => {
                 const indComment = event.target.closest('.comment').dataset.index;
 
                 data.textarea.value = `${getAuthors()[indComment].textContent.trim()} > `.concat(
-                    `${getMessages()[indComment].textContent.trim()}`
+                    `${getMessages()[indComment].textContent.trim()}`,
                 );
                 console.log(getAuthors()[indComment].textContent.trim());
                 console.log(getMessages()[indComment].textContent.trim());
@@ -21,6 +21,6 @@ export const answerToUser = () => {
                 event.stopPropagation();
             }
         },
-        { capture: true }
+        { capture: true },
     );
 };

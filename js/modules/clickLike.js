@@ -30,6 +30,6 @@ export const clickLike = () => {
             if (event.target.matches('.like-button'))
                 renderUpdateLike(event.target, comments[indButton], indButton);
         },
-        { capture: true }
+        { capture: true },
     );
 };

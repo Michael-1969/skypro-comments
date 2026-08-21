@@ -1,18 +1,18 @@
 <!doctype html>
 <html>
     <head>
-        <title>Проект "Комменты"</title>
+        <title>Project "Comments"</title>
         <meta charset="utf-8" />
-        <link rel="icon" href="./favicon.ico" type="image/x-icon" />
-        <link rel="icon" href="./favicon.png" sizes="32x32" type="image/png" />
-        <link rel="stylesheet" href="./styles.css" />
-        <title>Comments</title>
+        <link rel="icon" href="./img/favicon.ico" type="image/x-icon" />
+        <link rel="stylesheet" href="./css/styles.css" />
         <script defer type="module" src="./js/main.js"></script>
     </head>
 
     <body>
         <div class="container">
-            <ul id="list-comments" class="comments"></ul>
+            <ul id="list-comments" class="comments">
+                <img id="loader" src="./img/loader.gif" alt="Loading..." class="loader-imd">
+            </ul>
             <div class="add-form">
                 <input
                     type="text"
@@ -32,11 +32,10 @@
                     placeholder="Введите ваш коментарий"
                     rows="4"
                     value=""
-                    readonly="true"
                     title="Введите текст только латинскими буквами"
                 ></textarea>
                 <div class="add-form-row">
-                    <button class="add-form-button">Написать</button>
+                    <button type="button" class="add-form-button" disabled>Написать</button>
                 </div>
             </div>
         </div>
