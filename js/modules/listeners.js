@@ -5,6 +5,19 @@ import { postComment } from './api.js';
 // import { patchComment } from './api.js';
 import { renderComments } from './renderComments.js';
 
+function delay(interval = 300, target, ind) {
+    const classString = utils.waitingDownload(comments[ind]);
+
+    const likes = `<span class="likes-counter">${comments[ind].likes}</span>
+                         <button type="button" class="${classString}" data-index="${ind}"></button>`;
+    target.closest('.likes').innerHTML = likes;
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve();
+        }, interval);
+    });
+}
+
 export function initInputListener(commentInput, nameInput) {
     const addButton = document.querySelector('.add-form-button');
 
@@ -48,11 +61,13 @@ export function initAddCommentListener(commentList, commentInput, nameInput) {
         postComment(text, name)
             .then(() => {
                 renderComments(commentList);
-                nameInput.value = '';
-                commentInput.value = '';
             })
             .catch((error) => {
                 console.error('Error:', error.message);
+            })
+            .finally(() => {
+                nameInput.value = '';
+                commentInput.value = '';
             });
     });
 }
@@ -82,21 +97,30 @@ export function initLikeListeners(commentList) {
             event.stopPropagation();
             indButton = parseInt(event.target.dataset.index, 10);
 
-            // console.log(comments[indButton].isLiked);
-            if (comments[indButton].isLiked) {
-                comments[indButton].isLiked = false;
-                comments[indButton].likes -= 1;
-            } else {
-                comments[indButton].isLiked = true;
-                comments[indButton].likes += 1;
-            }
+            //сохраняем в переменную, так как "event.target" после
+            // возвращение из Promise будет равным null
+            const target = event.target.closest('.likes');
 
-            if (event.target.matches('.like-button')) {
-                const classString = utils.insertLike(comments[indButton]);
-                const likes = `<span class="likes-counter">${comments[indButton].likes}</span>
-                        <button type="button" class="${classString}" data-index="${indButton}"></button>`;
-                event.target.closest('.likes').innerHTML = likes;
-                /*
+            delay(3000, event.target, indButton)
+                .then(() => {
+                    if (comments[indButton].isLiked) {
+                        comments[indButton].isLiked = false;
+                        comments[indButton].likes -= 1;
+                    } else {
+                        comments[indButton].isLiked = true;
+                        comments[indButton].likes += 1;
+                    }
+                })
+                .then(() => {
+                    target.closest('.likes').innerHTML = '';
+                    const classString = utils.insertLike(comments[indButton]);
+                    const likes = `<span class="likes-counter">${comments[indButton].likes}</span>
+                           <button type="button" class="${classString}" data-index="${indButton}"></button>`;
+
+                    target.closest('.likes').innerHTML = likes;
+                });
+
+            /*
                 patchComment(
                     comments[indButton].likes,
                     comments[indButton].isLiked,
@@ -112,7 +136,7 @@ export function initLikeListeners(commentList) {
                         console.error('Error:', error.message);
                     });
                 */
-            }
+            // }
         }
     });
 }

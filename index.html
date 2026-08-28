@@ -1,43 +1,48 @@
 <!doctype html>
 <html>
-    <head>
-        <title>Project "Comments"</title>
-        <meta charset="utf-8" />
-        <link rel="icon" href="./img/favicon.ico" type="image/x-icon" />
-        <link rel="stylesheet" href="./css/styles.css" />
-        <script defer type="module" src="./js/main.js"></script>
-    </head>
+  <head>
+    <title>Project "Comments"</title>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./img/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script defer type="module" src="./js/main.js"></script>
+  </head>
 
-    <body>
-        <div class="container">
-            <ul id="list-comments" class="comments">
-                <img id="loader" src="./img/loader.gif" alt="Loading..." class="loader-imd">
-            </ul>
-            <div class="add-form">
-                <input
-                    type="text"
-                    class="add-form-name"
-                    id="input-field"
-                    name="input-field"
-                    placeholder="Введите ваше имя"
-                    autofocus
-                    value=""
-                    title="Введите имя только латинскими буквами"
-                />
-                <textarea
-                    type="textarea"
-                    class="add-form-text"
-                    id="textarea-field"
-                    name="textarea-field"
-                    placeholder="Введите ваш коментарий"
-                    rows="4"
-                    value=""
-                    title="Введите текст только латинскими буквами"
-                ></textarea>
-                <div class="add-form-row">
-                    <button type="button" class="add-form-button" disabled>Написать</button>
-                </div>
-            </div>
+  <body>
+    <div id="overlay">
+      <div id="spinner"></div>
+    </div>
+    <div class="container">
+      <ul id="list-comments" class="comments">
+        <!-- <img id="loader" src="./img/loader.gif" alt="Loading..." class="loader-imd"> -->
+      </ul>
+      <div class="add-form">
+        <input
+          type="text"
+          class="add-form-name"
+          id="input-field"
+          name="input-field"
+          placeholder="Введите ваше имя"
+          autofocus
+          value=""
+          title="Введите имя только латинскими буквами"
+        />
+        <textarea
+          type="textarea"
+          class="add-form-text"
+          id="textarea-field"
+          name="textarea-field"
+          placeholder="Введите ваш коментарий"
+          rows="4"
+          value=""
+          title="Введите текст только латинскими буквами"
+        ></textarea>
+        <div class="add-form-row">
+          <button type="button" class="add-form-button" disabled>
+            Написать
+          </button>
         </div>
-    </body>
+      </div>
+    </div>
+  </body>
 </html>

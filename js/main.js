@@ -1,7 +1,7 @@
 'use strict';
 import { renderComments } from './modules/renderComments.js';
 // import { updateComments } from './modules/comments.js';
-import { fetchComments, loader } from './modules/api.js';
+import { fetchComments } from './modules/api.js';
 import * as listener from './modules/listeners.js';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -22,6 +22,5 @@ document.addEventListener('DOMContentLoaded', () => {
         })
         .finally(() => {
             console.log('Request completed!');
-            loader.style.display = 'none';
         });
 });

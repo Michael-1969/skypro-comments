@@ -3,11 +3,11 @@ import * as utils from './utils.js';
 import { updateComments } from './comments.js';
 
 const host = 'https://wedev-api.sky.pro/api/v1/Michael-1969';
-export const loader = document.getElementById('loader');
+const overlay = document.getElementById('overlay');
+const form = document.querySelector('.add-form');
 
 export const fetchComments = () => {
-    loader.style.display = 'block';
-
+    overlay.style.display = 'flex';
     return fetch(`${host}/comments`, {
         method: 'GET',
     })
@@ -38,11 +38,17 @@ export const fetchComments = () => {
         .catch((error) => {
             console.error('Error:', error);
             throw error;
+        })
+        .finally(() => {
+            overlay.style.display = 'none';
         });
 };
 
 export const postComment = (text, name) => {
     console.log('API sending:', { text, name });
+    overlay.style.display = 'flex';
+    form.style.display = 'none';
+
     return fetch(`${host}/comments`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json;' },
@@ -63,6 +69,10 @@ export const postComment = (text, name) => {
         .catch((error) => {
             console.error('Sending error:', error);
             throw error;
+        })
+        .finally(() => {
+            overlay.style.display = 'none';
+            form.style.display = 'flex';
         });
 };
 /*
@@ -77,11 +87,14 @@ export const patchComment = (likes, isLiked, id) => {
             isLiked,
         }),
     })
-        .then((response) => {
-            if (!response.ok) {
-                throw new Error(`HTTP error! Status: ${response.status}`);
+        .then((res) => {
+            if (!res.ok) {
+                throw new Error(`HTTP error! Status: ${res.status}`);
             }
-            return response.json();
+            return res.json();
+        })
+        .then(() => {
+            return fetchComments();
         })
         .catch((error) => {
             console.error('Error:', error);

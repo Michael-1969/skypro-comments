@@ -21,6 +21,14 @@ const initialStateForm = () => {
     }
 };
 */
+// const insertLike = (comment) => {
+//     return `like-button ${comment.isLiked ? '-active-like' : ''}`;
+// };
+
+const waitingDownload = (comment) => {
+    return `like-button -loading-like ${comment.isLiked ? '-active-like' : ''}`;
+};
+
 const insertLike = (comment) => {
     return `like-button ${comment.isLiked ? '-active-like' : ''}`;
 };
@@ -29,4 +37,4 @@ const correctSymbols = (inputValue) => {
     return inputValue.trim().replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 };
 
-export { todayDate, insertLike, correctSymbols };
+export { todayDate, insertLike, waitingDownload, correctSymbols };
