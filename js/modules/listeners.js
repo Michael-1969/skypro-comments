@@ -50,24 +50,24 @@ export function initInputListener(commentInput, nameInput) {
 
 export function initAddCommentListener(commentList, commentInput, nameInput) {
     const addButton = document.querySelector('.add-form-button');
-
+    // Переменная для счёта кликов
+    let clickCount = 0;
     addButton.addEventListener('click', () => {
         const name = utils.correctSymbols(nameInput.value);
         const text =
             utils.correctSymbols(commentInput.value) === ''
                 ? String('Комментарии отсутствуют')
                 : utils.correctSymbols(commentInput.value);
-
-        postComment(text, name)
+        clickCount++;
+        postComment(text, name, clickCount)
             .then(() => {
                 renderComments(commentList);
-            })
-            .catch((error) => {
-                console.error('Error:', error.message);
-            })
-            .finally(() => {
                 nameInput.value = '';
                 commentInput.value = '';
+                clickCount = 0;
+            })
+            .catch((error) => {
+                console.error('Ошибка клиента :', error.message);
             });
     });
 }

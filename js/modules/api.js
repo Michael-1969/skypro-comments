@@ -10,6 +10,7 @@ export const fetchComments = () => {
     overlay.style.display = 'flex';
     return fetch(`${host}/comments`, {
         method: 'GET',
+        headers: { 'Cache-Control': 'no-cache' },
     })
         .then((res) => {
             if (!res.ok) {
@@ -18,7 +19,7 @@ export const fetchComments = () => {
             return res.json();
         })
         .then((resData) => {
-            console.log('Comments from server:', resData.comments);
+            // console.log('Comments from server:', resData.comments);
             const appComments = resData.comments.map((comment) => {
                 return {
                     id: comment.id,
@@ -29,10 +30,7 @@ export const fetchComments = () => {
                     isLiked: comment.isLiked || false,
                 };
             });
-            // comments.length = 0;
-            // comments.push(...appComments);
-
-            console.log('Updated array of comments:', appComments);
+            //   console.log('Updated array of comments:', appComments);
             return updateComments(appComments);
         })
         .catch((error) => {
@@ -44,21 +42,29 @@ export const fetchComments = () => {
         });
 };
 
-export const postComment = (text, name) => {
-    console.log('API sending:', { text, name });
+export const postComment = (text, name, clickCount = 0) => {
     overlay.style.display = 'flex';
     form.style.display = 'none';
+    /////////////////////////////////////////////
+    let comments = 'comments';
+    let myObject;
+    if (text.length <= 2 || name.length <= 2) {
+        comments = 'commnets_404';
+        clickCount = 0;
+    }
+    console.log(clickCount);
+    if (clickCount < 3) myObject = { text: text, name: name, forceError: true };
+    else myObject = { text: text, name: name, forceError: false };
 
-    return fetch(`${host}/comments`, {
+    return fetch(`${host}/${comments}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json;' },
-        body: JSON.stringify({
-            text: text,
-            name: name,
-        }),
+        body: JSON.stringify(myObject),
     })
         .then((res) => {
-            if (!res.ok) {
+            if (res.status === Number(500)) {
+                throw new Error(`${res.status}`);
+            } else if (!res.ok) {
                 throw new Error(`Server error when sending a comment: ${res.status}`);
             }
             return res.json();
@@ -67,10 +73,16 @@ export const postComment = (text, name) => {
             return fetchComments();
         })
         .catch((error) => {
-            console.error('Sending error:', error);
+            if (error === Number(500)) {
+                alert(`Сервер временно завис с ошибкой ${error}`);
+            } else {
+                alert('Erorr: ' + error);
+                overlay.style.display = 'none';
+                form.style.display = 'flex';
+            }
             throw error;
         })
-        .finally(() => {
+        .then(() => {
             overlay.style.display = 'none';
             form.style.display = 'flex';
         });
