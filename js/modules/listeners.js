@@ -2,7 +2,6 @@
 import { comments } from './comments.js';
 import * as utils from './utils.js';
 import { postComment } from './api.js';
-// import { patchComment } from './api.js';
 import { renderComments } from './renderComments.js';
 
 function delay(interval = 300, target, ind) {
@@ -18,51 +17,37 @@ function delay(interval = 300, target, ind) {
     });
 }
 
-export function initInputListener(commentInput, nameInput) {
+export function initInputListener() {
     const addButton = document.querySelector('.add-form-button');
+    const commentInput = document.querySelector('#textarea-field');
 
-    nameInput.addEventListener('input', function () {
-        const str = this.value;
-        if (/^[A-Za-zА-Яа-яЁё.\s<>/[[\]=()!?,.]+$/.test(str)) {
-            this.value = str.charAt(0).toUpperCase() + str.slice(1);
+    commentInput.addEventListener('input', function () {
+        if (this.value === '') {
+            addButton.setAttribute('disabled', 'disabled');
+            this.classList.add('error-textarea');
+        } else {
+            this.classList.remove('error-textarea');
             addButton.removeAttribute('disabled');
-
-            if (this.classList.contains('error-input')) this.classList.remove('error-input');
-        } else {
-            addButton.setAttribute('disabled', 'disabled');
-            this.classList.add('error-input');
-            commentInput.classList.add('error-textarea');
-            commentInput.readOnly = true;
-            return;
-        }
-
-        if (str === '') {
-            addButton.setAttribute('disabled', 'disabled');
-            this.classList.add('error-input');
-            commentInput.readOnly = true;
-            commentInput.classList.add('error-textarea');
-        } else {
-            commentInput.readOnly = false;
-            commentInput.classList.remove('error-textarea');
         }
     });
 }
 
-export function initAddCommentListener(commentList, commentInput, nameInput) {
+export function initAddCommentListener() {
     const addButton = document.querySelector('.add-form-button');
+    // const nameInput = document.querySelector('#input-field');
+    const commentInput = document.querySelector('#textarea-field');
     // Переменная для счёта кликов
     let clickCount = 0;
     addButton.addEventListener('click', () => {
-        const name = utils.correctSymbols(nameInput.value);
         const text =
             utils.correctSymbols(commentInput.value) === ''
                 ? String('Комментарии отсутствуют')
                 : utils.correctSymbols(commentInput.value);
         clickCount++;
-        postComment(text, name, clickCount)
+        // console.log('Value: ', name);
+        postComment(text, clickCount)
             .then(() => {
-                renderComments(commentList);
-                nameInput.value = '';
+                renderComments();
                 commentInput.value = '';
                 clickCount = 0;
             })
@@ -72,7 +57,11 @@ export function initAddCommentListener(commentList, commentInput, nameInput) {
     });
 }
 
-export function initListenerReplyToComment(commentList, commentInput) {
+export function initListenerReplyToComment() {
+    const commentInput = document.querySelector('#textarea-field');
+    const commentList = document.querySelector('.comments');
+    const addButton = document.querySelector('.add-form-button');
+
     commentList.addEventListener(
         'click',
         (event) => {
@@ -82,13 +71,18 @@ export function initListenerReplyToComment(commentList, commentInput) {
                     10,
                 );
                 commentInput.value = `> ${comments[indComment].name}:   ${comments[indComment].text}\n`;
+                if (commentInput.classList.contains('error-textarea')) {
+                    commentInput.classList.remove('error-textarea');
+                    addButton.removeAttribute('disabled');
+                }
             }
         },
         { capture: true },
     );
 }
 
-export function initLikeListeners(commentList) {
+export function initLikeListeners() {
+    const commentList = document.querySelector('.comments');
     commentList.addEventListener('click', (event) => {
         let indButton;
 
@@ -119,24 +113,6 @@ export function initLikeListeners(commentList) {
 
                     target.closest('.likes').innerHTML = likes;
                 });
-
-            /*
-                patchComment(
-                    comments[indButton].likes,
-                    comments[indButton].isLiked,
-                    comments[indButton].id,
-                )
-                    .then(() => {
-                        const classString = utils.insertLike(comments[indButton]);
-                        const likes = `<span class="likes-counter">${comments[indButton].likes}</span>
-                        <button type="button" class="${classString}" data-index="${indButton}"></button>`;
-                        event.target.closest('.likes').innerHTML = likes;
-                    })
-                    .catch((error) => {
-                        console.error('Error:', error.message);
-                    });
-                */
-            // }
         }
     });
 }
